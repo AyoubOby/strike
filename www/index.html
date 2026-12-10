@@ -101,18 +101,29 @@ button:hover{border-color:#f5a623}button:disabled{opacity:.35;cursor:default}
 #lobList,#lobCtl,#resList{max-width:560px;margin:8px auto 0}.srow .mini{min-width:44px}
 #feed{position:fixed;left:50%;top:40px;transform:translateX(-50%);text-align:center;font-size:12px;pointer-events:none;z-index:6;text-shadow:0 1px 3px #000}
 #feed div{background:rgba(0,0,0,.45);border-radius:10px;padding:2px 10px;margin-top:3px}
+
+#pidChip{cursor:pointer;color:#9cf;letter-spacing:.1em}
+#mcode{position:fixed;left:10px;top:8px;align-items:center;background:rgba(0,0,0,.65);border:1px solid #7dff9a;border-radius:20px;padding:3px 6px 3px 14px;font-weight:800;letter-spacing:.12em;font-size:13px;color:#7dff9a;z-index:5}
+#mcode button{margin:0 0 0 8px;padding:3px 10px;font-size:11px}
+#roomtag{position:fixed;left:50%;top:46px;transform:translateX(-50%);font-size:11px;letter-spacing:.2em;background:rgba(0,0,0,.45);border:1px solid #7dff9a;border-radius:10px;padding:1px 10px;z-index:6;pointer-events:none;display:none;color:#7dff9a;font-weight:800;white-space:nowrap}
+#feed{top:70px}
+#inv{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:70;background:rgba(10,14,22,.96);border:2px solid #f5a623;border-radius:12px;padding:10px 18px;text-align:center;min-width:270px;box-shadow:0 6px 30px rgba(0,0,0,.7);font-size:14px}
+#inv .prow{margin-top:8px}#inv b{color:#f5a623}#invC{color:#7dff9a!important;letter-spacing:.25em;font-size:20px}
+.srow .mini{min-width:56px}.srow b#myId{width:auto;letter-spacing:.25em;color:#7dff9a;font-size:20px}
+#lobCode .prow{margin:6px auto 0}#lobCode .prow button{font-size:12px;padding:6px 12px}
 </style></head><body>
 <div id="cross"><i style="left:-12px;top:-1px;width:8px;height:2px"></i><i style="left:4px;top:-1px;width:8px;height:2px"></i><i style="left:-1px;top:-12px;width:2px;height:8px"></i><i style="left:-1px;top:4px;width:2px;height:8px"></i></div>
 <div id="scope"></div><div id="hit"></div><div id="dmg"></div>
 <div class="hud" id="hp"></div><div class="hud" id="ammo"></div><div class="hud" id="top"></div><div class="hud" id="slots"></div><div class="hud" id="msgs"></div>
 <div id="jbase"><div id="jknob"></div></div>
-<div id="feed"></div>
+<div id="roomtag"></div><div id="feed"></div>
+<div id="inv" style="display:none"><div><b id="invN"></b> invites you to a match</div><div>ROOM <b id="invC"></b></div><div class="prow"><button id="invYes" style="background:#f5a623;color:#111;border:0;font-weight:800">ACCEPT</button><button id="invNo">DECLINE</button></div></div>
 <canvas id="mm" width="224" height="224"></canvas>
 <div id="ed" style="display:none"><b>DRAG TO MOVE</b><span id="edName" style="color:#f5a623"></span><label>SIZE <input type="range" id="edSize" min=".5" max="1.8" step=".05"></label><button id="edReset">RESET</button><button id="edDone" class="buy">DONE</button></div>
 <div id="tui"><div class="tb" id="bfire">FIRE</div><div class="tb" id="bads">AIM</div><div class="tb" id="bjump">JUMP</div><div class="tb" id="brel">R</div><div class="tb" id="bwpn">SWAP</div><div class="tb" id="bpause">II</div></div>
-<div id="menu"><div class="panel">
+<div id="menu"><div id="mcode" style="display:none"><span id="mcodeT"></span><button id="mcodeC">COPY</button></div><div class="panel">
 <div id="vMain">
-<div class="topbar"><div class="chip" id="money"></div><div class="chip" id="best"></div></div>
+<div class="topbar"><div class="chip" id="pidChip" title="Your player ID (tap to copy)"></div><div class="chip" id="money"></div><div class="chip" id="best"></div></div>
 <div class="hgrid">
 <div class="hleft"><h1>STRIKE ZONE</h1><div class="sub" id="sub">TACTICAL FPS</div>
 <div class="mbtns"><button id="bShop">🛒  SHOP</button><button id="bMaps">🗺  LOBBIES</button><button id="bNet">🌐  ONLINE</button><button id="bSet">⚙  SETTINGS</button></div></div>
@@ -128,12 +139,17 @@ button:hover{border-color:#f5a623}button:disabled{opacity:.35;cursor:default}
 <button class="big alt" id="pQuit">QUIT TO MENU</button></div>
 <div id="vOnline" style="display:none"><h2>ONLINE</h2>
 <div class="srow"><span>YOUR NAME</span><input id="nName" maxlength="14" autocomplete="off"></div>
+<div class="srow"><span>YOUR PLAYER ID</span><b id="myId"></b><button class="mini" id="idCopy">COPY</button></div>
 <div class="prow"><button id="nCreate" style="background:#f5a623;color:#111;border:0">CREATE ROOM</button></div>
 <div class="srow"><span>JOIN CODE</span><input id="nCode" maxlength="6" placeholder="ABCDE" autocomplete="off" style="text-transform:uppercase"><button id="nJoin">JOIN</button></div>
+<div class="srow"><span>ADD FRIEND BY ID</span><input id="fId" maxlength="8" placeholder="ID" autocomplete="off" style="text-transform:uppercase"><button id="fAdd">ADD</button></div>
+<div id="friendList"></div>
 <div class="hint" id="netMsg" style="min-height:18px"></div>
 <div class="hint">Play deathmatch with friends. One player creates a room and shares the 5 letter code. Needs internet.</div>
 <button class="big alt" id="nBack">BACK</button></div>
-<div id="vLobby" style="display:none"><h2>ROOM</h2><div id="lobCode"></div><div id="lobList"></div><div id="lobCtl"></div><button class="big alt" id="lobLeave">LEAVE ROOM</button></div>
+<div id="vLobby" style="display:none"><h2>ROOM</h2><div id="lobCode"></div><div id="lobList"></div><div id="lobCtl"></div>
+<div class="srow" style="max-width:560px;margin:6px auto"><span>INVITE BY ID</span><input id="lobInv" maxlength="8" placeholder="ID" autocomplete="off" style="text-transform:uppercase"><button id="lobInvBtn">INVITE</button></div>
+<div id="lobFriends" style="max-width:560px;margin:0 auto"></div><div class="hint" id="lobMsg" style="min-height:16px"></div><button class="big alt" id="lobLeave">LEAVE ROOM</button></div>
 <div id="vRes" style="display:none"><h2>MATCH RESULTS</h2><div id="resList"></div><div class="prow"><button id="resBack">BACK TO LOBBY</button><button id="resLeave">LEAVE</button></div></div>
 <div id="vSet" style="display:none"><h2>SETTINGS</h2><div id="setList"></div>
 <div class="prow"><button id="bEdit" style="background:#f5a623;color:#111;border:0">EDIT BUTTON LAYOUT</button></div>
@@ -231,6 +247,7 @@ function sel(i,f){if(i>=W.length||(i===P.w&&!f))return;if(!owns(i)&&!f)return;P.
 let SV={money:0,own:[0,1,0,0,0,0,0,0],up:[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],map:0,assist:2},S=[];
 try{const s=JSON.parse(localStorage.getItem('sz_save')||'null');if(s)SV=Object.assign(SV,s)}catch(e){}
 SV.set=Object.assign({sens:1,vol:1,mm:1,radar:0,bo:.85,sh:1},SV.set||{});SV.hud=SV.hud||{};
+const PIDAL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',newPid=()=>Array.from({length:6},()=>PIDAL[Math.random()*32|0]).join('');if(!SV.pid)SV.pid=newPid();SV.friends=SV.friends||[];
 while(SV.own.length<W.length)SV.own.push(0);while(SV.up.length<W.length)SV.up.push([0,0,0,0]);
 const save=()=>{try{localStorage.setItem('sz_save',JSON.stringify(SV))}catch(e){}};
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
@@ -253,9 +270,9 @@ function buildMap(id,seed){const M=MAPS[id];rnd=seed==null?Math.random:mul(seed)
  [[0,-ML,2*ML,2],[0,ML,2*ML,2],[-ML,0,2,2*ML],[ML,0,2,2*ML]].forEach(a=>addBox(a[0],a[1],a[2],a[3],6,M.wall,wallT));
  if(M.lay==='rows'){for(let zr=-ML+9;zr<=ML-9;zr+=9)for(let xr=-ML+8;xr<=ML-8;xr+=8){if(Math.hypot(xr,zr)<7||rnd()<.35)continue;const s=3+rnd()*1.5;addBox(xr+(rnd()-.5)*2,zr+(rnd()-.5)*2,s,s,2.4+rnd()*1.4,M.ct[Math.floor(rnd()*3)],crateT)}}
  else for(let i=0;i<M.cr;i++){let x,z;do{x=(rnd()*2-1)*(ML-6);z=(rnd()*2-1)*(ML-6)}while(Math.hypot(x,z)<6);const s=M.cs+rnd()*2.5;addBox(x,z,s,s*(.8+rnd()*.6),2+rnd()*1.6,M.ct[i%3],crateT)};SPAWNS=[];for(let k=0;k<500&&SPAWNS.length<10;k++){const x=(rnd()*2-1)*(ML-4),z=(rnd()*2-1)*(ML-4);if(boxes.some(b=>Math.abs(x-b.x)<b.w+1.5&&Math.abs(z-b.z)<b.d+1.5))continue;if(SPAWNS.some(s=>Math.hypot(s[0]-x,s[1]-z)<10))continue;SPAWNS.push([x,z])}}
-function ui(){calcS();$('money').textContent='$ '+SV.money;$('lob').textContent=MAPS[SV.map].n+' (x'+MAPS[SV.map].mult+' pay)';$('load').textContent=W.filter((w,i)=>SV.own[i]).map(w=>w.n).join(' · ');
+function ui(){calcS();$('money').textContent='$ '+SV.money;$('pidChip').textContent='ID '+SV.pid;$('lob').textContent=MAPS[SV.map].n+' (x'+MAPS[SV.map].mult+' pay)';$('load').textContent=W.filter((w,i)=>SV.own[i]).map(w=>w.n).join(' · ');
  [...$('slots').children].forEach((s,i)=>s.classList.toggle('lock',!owns(i)))}
-let curV='Main',prevV='Main';function view(v){curV=v;['Main','Shop','Maps','Set','Pause','Online','Lobby','Res'].forEach(x=>$('v'+x).style.display=x===v?'block':'none');if(v==='Online'){$('nName').value=SV.name||'';$('netMsg').textContent=''}if(v==='Shop')renderShop();if(v==='Maps')renderMaps();if(v==='Set')renderSet()}
+let curV='Main',prevV='Main';function view(v){curV=v;['Main','Shop','Maps','Set','Pause','Online','Lobby','Res'].forEach(x=>$('v'+x).style.display=x===v?'block':'none');if(v==='Online'){$('nName').value=SV.name||'';$('netMsg').textContent='';$('myId').textContent=SV.pid;SV.pres=1;presenceStart()}if(v==='Online'||v==='Lobby')renderFriends();codeUI();if(v==='Shop')renderShop();if(v==='Maps')renderMaps();if(v==='Set')renderSet()}
 function renderShop(){calcS();$('money2').textContent='$ '+SV.money;
  $('shopGrid').innerHTML=W.map((w,i)=>{const o=SV.own[i],s=S[i],u=SV.up[i];
   const head=`<b>${w.n}${o?'<em>OWNED</em>':''}</b><div class="sline">DMG ${Math.round(s.dmg)}${w.pel>1?'x'+w.pel:''} · MAG ${s.mag} · ${Math.round(60/s.rate)} RPM</div>`;
@@ -271,7 +288,7 @@ $('bShop').onclick=()=>view('Shop');$('bMaps').onclick=()=>view('Maps');$('shopB
 function menu(mode){playing=false;mouse=false;save();$('tui').style.display='none';$('mm').style.display='none';$('menu').style.display='flex';const p=mode==='pause',d=mode==='dead';
  $('sub').textContent=d?`YOU DIED · SCORE ${score} · WAVE ${wave} · EARNED $${run}`:p?'PAUSED':'TACTICAL FPS';$('play').textContent=d?'PLAY AGAIN':p?'RESUME':'PLAY';
  $('home').style.display=mode==='home'?'none':'block';$('diff').style.display='flex';
- $('best').textContent=best?'BEST SCORE: '+best:'';$('menu').dataset.mode=mode;ui();pstats();view(p?'Pause':'Main')}
+ $('best').textContent=best?'BEST SCORE: '+best:'';$('menu').dataset.mode=mode;ui();pstats();view(p?'Pause':'Main');invUI()}
 
 // ===== settings =====
 const SLD=[{k:'sens',n:'LOOK SENSITIVITY',a:.3,b:2.5,s:.1,f:v=>v.toFixed(1)+'x'},{k:'vol',n:'SOUND VOLUME',a:0,b:1,s:.05,f:v=>Math.round(v*100)+'%'},{k:'bo',n:'BUTTON OPACITY',a:.2,b:1,s:.05,f:v=>Math.round(v*100)+'%'}];
@@ -314,9 +331,10 @@ function drawMM(){const c=$('mm'),x=c.getContext('2d'),R=112,sc=R/40,px=P.pos.x,
 const NET={on:false,host:false,peer:null,conns:{},hc:null,id:'',code:'',name:'',rem:{},pl:{},sc:{},room:{map:0,limit:15,fair:true,state:'lobby'},dead:false,pend:null,lastBy:'',lastW:0,lastHead:false};
 const owns=i=>(NET.on&&NET.room.fair)||SV.own[i];
 const CODEAL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',mkCode=()=>Array.from({length:5},()=>CODEAL[Math.random()*CODEAL.length|0]).join(''),popts=()=>window.PEER_OPTS||{};
-const netStatus=s=>{$('netMsg').textContent=s};
+const netStatus=s=>{$('netMsg').textContent=s;$('lobMsg').textContent=s};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const netName=()=>{const n=($('nName').value||'').trim().slice(0,14)||('Player'+(100+Math.random()*900|0));SV.name=n;save();return n};
-function netReset(){try{NET.peer&&NET.peer.destroy()}catch(e){}Object.values(NET.rem).forEach(rmRemote);Object.assign(NET,{on:false,host:false,peer:null,conns:{},hc:null,id:'',code:'',rem:{},pl:{},sc:{},dead:false,pend:null})}
+function netReset(){try{NET.peer&&NET.peer.destroy()}catch(e){}Object.values(NET.rem).forEach(rmRemote);Object.assign(NET,{on:false,host:false,peer:null,conns:{},hc:null,id:'',code:'',rem:{},pl:{},sc:{},dead:false,pend:null});codeUI()}
 function netLeave(){if(!NET.peer&&!NET.on)return;netReset();calcS();buildMap(SV.map);ui()}
 function netLeft(m){netLeave();playing=false;menu('home');view('Online');netStatus(m)}
 function netSend(m){if(NET.host){m.id=m.id||NET.id;routeHost(m,NET.id)}else if(NET.hc&&NET.hc.open)try{NET.hc.send(m)}catch(e){}}
@@ -377,7 +395,7 @@ function rmRemote(r){scene.remove(r.g)}
 function startOnline(m){Object.values(NET.rem).forEach(rmRemote);NET.rem={};NET.pend=null;Object.assign(NET.room,{map:m.map,limit:m.limit,fair:!!m.fair,state:'play'});NET.on=true;NET.dead=false;
  enemies.forEach(e=>scene.remove(e.g));enemies=[];buildMap(m.map,m.seed);calcS();ui();score=kills=run=0;dead=false;
  NET.sc={};Object.values(NET.pl).forEach(p=>{NET.sc[p.id]=[0,0];if(p.id!==NET.id)NET.rem[p.id]=mkRemote(p)});
- sel(W.findIndex((w,i)=>owns(i)),1);netRespawn();$('menu').dataset.mode='pause';startGame()}
+ sel(W.findIndex((w,i)=>owns(i)),1);netRespawn();$('menu').dataset.mode='pause';codeUI();startGame()}
 function netRespawn(){const sp=SPAWNS.length?SPAWNS:[[0,0]];let best=sp[0],bd=-1;sp.forEach(s=>{let d=1e9;Object.values(NET.rem).forEach(r=>{if(r.alive&&r.init)d=Math.min(d,Math.hypot(r.g.position.x-s[0],r.g.position.z-s[1]))});d+=Math.random()*8;if(d>bd){bd=d;best=s}});
  P.pos.set(best[0],1.7,best[1]);P.yaw=Math.atan2(best[0],best[1]);P.pitch=0;P.vy=0;P.hp=100;P.ammo=S.map(s=>s.mag);P.reload=0;P.cd=.3;NET.dead=false;P.inv=2;P.deadT=0}
 function netDie(){NET.dead=true;P.deadT=3;P.hp=0;const by=NET.lastBy;msg('ELIMINATED BY '+((NET.pl[by]||{}).name||'?').toUpperCase());msgT=3;
@@ -392,10 +410,10 @@ function netUpdate(dt,t){if(P.inv>0)P.inv-=dt;if(NET.dead){P.deadT-=dt;if(P.dead
 setInterval(()=>{if(NET.on&&NET.room.state==='play'&&NET.peer)netSend({t:'st',x:+P.pos.x.toFixed(2),y:+P.pos.y.toFixed(2),z:+P.pos.z.toFixed(2),ry:+(P.yaw+Math.PI).toFixed(3),w:P.w,al:!NET.dead})},66);
 function netEnd(sc){NET.room.state='end';NET.sc=sc;playing=false;mouse=false;try{document.exitPointerLock()}catch(e){}
  const rows=Object.values(NET.pl).map(p=>({p,k:(sc[p.id]||[0,0])[0],d:(sc[p.id]||[0,0])[1]})).sort((a,b)=>b.k-a.k||a.d-b.d),win=rows[0]&&rows[0].p.id===NET.id,pay=win?300:100;SV.money+=pay;run+=pay;save();
- $('resList').innerHTML=rows.map((r,i)=>`<div class="srow"><span>${i+1}. ${r.p.name}${r.p.id===NET.id?' (you)':''}</span><b>${r.k} K</b><b>${r.d} D</b></div>`).join('')+`<div class="hint">You earned $${pay}${win?' - WINNER!':''}</div>`;
+ $('resList').innerHTML=rows.map((r,i)=>`<div class="srow"><span>${i+1}. ${esc(r.p.name)}${r.p.id===NET.id?' (you)':''}</span><b>${r.k} K</b><b>${r.d} D</b></div>`).join('')+`<div class="hint">You earned $${pay}${win?' - WINNER!':''}</div>`;
  $('tui').style.display='none';$('mm').style.display='none';$('menu').style.display='flex';view('Res')}
-function lobbyUI(){if(!NET.code)return;$('lobCode').innerHTML='ROOM CODE <b>'+NET.code+'</b>';
- $('lobList').innerHTML=Object.values(NET.pl).map(p=>`<div class="srow"><span>${p.name}${p.id===NET.id?' (you)':''}${NET.pl[p.id]&&p.id===Object.keys(NET.pl)[0]?' · HOST':''}</span></div>`).join('');
+function lobbyUI(){if(!NET.code)return;$('lobCode').innerHTML='ROOM CODE <b>'+NET.code+'</b><div class="prow"><button data-a="copy">COPY CODE</button>'+(navigator.share?'<button data-a="share">SHARE</button>':'')+'</div>';codeUI();
+ $('lobList').innerHTML=Object.values(NET.pl).map(p=>`<div class="srow"><span>${esc(p.name)}${p.id===NET.id?' (you)':''}${NET.pl[p.id]&&p.id===Object.keys(NET.pl)[0]?' · HOST':''}</span></div>`).join('');
  const R=NET.room,mp=MAPS[R.map];
  $('lobCtl').innerHTML=NET.host?`<div class="srow"><span>MAP</span><button class="mini" data-a="mp">◀</button><b style="width:auto;min-width:120px;text-align:center">${mp.n}</b><button class="mini" data-a="mn">▶</button></div><div class="srow"><span>KILL LIMIT</span><button data-a="lim">${R.limit}</button></div><div class="srow"><span>FAIR MODE (base stats, all guns)</span><button data-a="fair">${R.fair?'ON':'OFF'}</button></div><div class="prow"><button data-a="go" style="background:#f5a623;color:#111;border:0">START MATCH</button></div>`
  :(NET.pend?`<div class="prow"><button data-a="enter" style="background:#f5a623;color:#111;border:0">ENTER MATCH</button></div>`:`<div class="hint">Map: ${mp.n} · Limit ${R.limit} · Fair mode ${R.fair?'ON':'OFF'}<br>Waiting for the host to start...</div>`)}
@@ -406,6 +424,45 @@ $('lobCtl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=
  if(a==='go'){hostStart();return}hostLobby()};
 $('bNet').onclick=()=>view('Online');$('nBack').onclick=()=>view('Main');$('nCreate').onclick=netCreate;$('nJoin').onclick=()=>netJoin($('nCode').value);
 $('lobLeave').onclick=()=>{netLeave();view('Online')};$('resBack').onclick=()=>{if(NET.host)hostBackLobby();view('Lobby');lobbyUI()};$('resLeave').onclick=()=>{netLeave();view('Main')};
+
+// ===== code chip, friends, presence, invites =====
+function copyTxt(t,btn){const done=()=>{if(btn){const o=btn.textContent;btn.textContent='COPIED';setTimeout(()=>btn.textContent=o,1200)}};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,done);else{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}}
+function codeUI(){const c=NET.code;$('mcode').style.display=c?'flex':'none';$('mcodeT').textContent='ROOM '+c;const on=!!c&&NET.on;$('roomtag').style.display=on?'block':'none';$('roomtag').textContent='ROOM '+c+'  ·  MY ID '+SV.pid}
+$('mcodeC').onclick=()=>copyTxt(NET.code,$('mcodeC'));$('idCopy').onclick=()=>copyTxt(SV.pid,$('idCopy'));$('nName').oninput=()=>{SV.name=$('nName').value.trim().slice(0,14);save()};$('pidChip').onclick=()=>copyTxt(SV.pid);
+$('lobCode').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='copy')copyTxt(NET.code,b);else if(navigator.share)navigator.share({title:'Strike Zone FPS',text:'Join my Strike Zone match! Room code: '+NET.code}).catch(()=>{})};
+function renderFriends(){const row=f=>`<div class="srow"><span>${esc(f.name||'Friend')} · ${esc(f.id)}</span><button class="mini" data-a="inv" data-id="${esc(f.id)}" ${NET.code?'':'disabled'}>INVITE</button><button class="mini" data-a="del" data-id="${esc(f.id)}">✕</button></div>`;
+ $('friendList').innerHTML=SV.friends.length?SV.friends.map(row).join(''):'<div class="hint">No friends yet. Ask a friend for their player ID and add it above.</div>';
+ $('lobFriends').innerHTML=SV.friends.map(row).join('')}
+[$('friendList'),$('lobFriends')].forEach(el=>el.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const id=b.dataset.id;if(b.dataset.a==='inv')inviteFriend(id);else{SV.friends=SV.friends.filter(f=>f.id!==id);save();renderFriends()}});
+$('fAdd').onclick=()=>{const id=$('fId').value.trim().toUpperCase();if(!/^[A-Z0-9]{4,8}$/.test(id)){netStatus('Enter a valid friend ID');return}if(id===SV.pid){netStatus('That is your own ID');return}
+ if(!SV.friends.some(f=>f.id===id))SV.friends.push({id,name:'Friend'});save();$('fId').value='';renderFriends();netStatus('Friend added')};
+$('lobInvBtn').onclick=()=>{const id=$('lobInv').value;inviteFriend(id)};
+let presTry=0;
+function presenceStart(){if(NET.pp||typeof Peer==='undefined')return;const p=NET.pp=new Peer('szp-'+SV.pid,popts());
+ p.on('open',()=>{NET.ppOk=true;presTry=0});
+ p.on('connection',c=>{c.on('data',m=>{if(m&&m.t==='invite')gotInvite(m,c)})});
+ p.on('disconnected',()=>{NET.ppOk=false;if(NET.pp===p)setTimeout(()=>{try{p.reconnect()}catch(e){}},3000)});
+ p.on('close',()=>{if(NET.pp===p){NET.pp=null;NET.ppOk=false}});
+ p.on('error',e=>{if(e.type==='unavailable-id'){try{p.destroy()}catch(x){}NET.pp=null;NET.ppOk=false;if(++presTry>3){SV.pid=newPid();save();presTry=0;$('myId').textContent=SV.pid}setTimeout(presenceStart,4000)}
+  else if(e.type==='peer-unavailable')netStatus('Friend is offline or the ID is wrong');else NET.ppOk=false})}
+function inviteFriend(fid){fid=(fid||'').trim().toUpperCase();if(!/^[A-Z0-9]{4,8}$/.test(fid)){netStatus('Enter a valid friend ID');return}if(fid===SV.pid){netStatus('That is your own ID');return}
+ if(!NET.code){netStatus('Create or join a room first, then invite');return}
+ if(!NET.pp||!NET.ppOk){presenceStart();netStatus('Connecting to the invite service... try again in a few seconds');return}
+ netStatus('Inviting '+fid+'...');const c=NET.pp.connect('szp-'+fid,{reliable:true});let done=false;
+ const fail=()=>{if(!done){done=true;netStatus('Friend '+fid+' is offline or the ID is wrong');try{c.close()}catch(e){}}},to=setTimeout(fail,8000);
+ c.on('open',()=>{c.send({t:'invite',code:NET.code,name:SV.name||'Player',from:SV.pid})});
+ c.on('data',m=>{if(m&&m.t==='ack'&&!done){done=true;clearTimeout(to);netStatus('Invite sent to '+String(m.name||fid).slice(0,14));const f=SV.friends.find(x=>x.id===fid);if(f&&m.name){f.name=String(m.name).slice(0,14);save();renderFriends()}$('lobInv').value='';setTimeout(()=>{try{c.close()}catch(e){}},400)}});
+ c.on('error',fail)}
+function gotInvite(m,c){const code=String(m.code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6),name=String(m.name||'Player').slice(0,14),from=String(m.from||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);if(code.length<4)return;
+ try{c.send({t:'ack',name:SV.name||'Player'})}catch(e){}
+ if(NET.inv&&NET.inv.from===from&&Date.now()-NET.inv.at<20000)return;const at=Date.now();NET.inv={code,name,from,at};
+ if(playing)feed(name+' invited you (pause the game to accept)');invUI();setTimeout(()=>{if(NET.inv&&NET.inv.at===at){NET.inv=null;invUI()}},60000)}
+function invUI(){const i=NET.inv;if(!i||playing||edOn){$('inv').style.display='none';return}$('invN').textContent=i.name;$('invC').textContent=i.code;$('inv').style.display='block'}
+$('invNo').onclick=()=>{NET.inv=null;invUI()};
+$('invYes').onclick=()=>{const i=NET.inv;if(!i)return;NET.inv=null;invUI();if(i.from&&!SV.friends.some(f=>f.id===i.from)){SV.friends.push({id:i.from,name:i.name});save()}
+ $('home').onclick();view('Online');$('nCode').value=i.code;netJoin(i.code)};
+if(SV.pres)setTimeout(presenceStart,600);
 function hurt(d){if(NET.on&&(NET.dead||P.inv>0))return;P.hp-=d;$('dmg').style.opacity=1;setTimeout(()=>$('dmg').style.opacity=0,120);snd(300,.15,.5);
  if(P.hp<=0&&!dead){if(NET.on){netDie();return}dead=true;document.exitPointerLock();if(score>best){best=score;try{localStorage.setItem('sz_best',best)}catch(e){}}menu('dead')}}
 function hitEnemy(h,dmg){const u=h.object.userData,e=u.e;if(e.net){netHit(h,e,u.head,dmg);return}e.hp-=u.head?dmg*3:dmg;e.flash=.08;e.hurt=2.5;if(e.st!=='combat'){e.st='search';e.lk.copy(P.pos);e.srch=8;e.react=.4;alertNear(e.g.position.x,e.g.position.z,20,P.pos)}spawn(h.point,mBlood,6,3);hitT=.12;$('hit').style.opacity=1;
